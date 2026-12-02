@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7QoFII+ySOnL8q7zl9Wsz6BTRVH1jc/Jq6jsjQ9PK+g=';">
+  <title>Missões do Mapeamento de Perspectiva</title>
+  <meta name="description" content="Missões opcionais para explorar o Mapeamento de Perspectiva. Progresso manual e salvo apenas neste navegador.">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f9f6f1;
+      --card: #fff;
+      --ink: #0c1a22;
+      --muted: #394750;
+      --faint: #637078;
+      --line: #d9d4d1;
+      --accent: #8565ff;
+      --accent-text: #6a49d3;
+      --accent-soft: #dddbff;
+      --success: #477900;
+      --error: #a31336;
+      --body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--page);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-size: 16px; line-height: 1.5; }
+    main { width: min(100% - 32px, 760px); margin: 0 auto; padding: 44px 0 64px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.5rem); line-height: 1.12; letter-spacing: -.04em; font-weight: 700; }
+    h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+    p { margin: 0 0 14px; }
+    .intro { color: var(--muted); max-width: 66ch; }
+    .card { margin-top: 24px; padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 2px 8px rgba(51,35,30,.05); }
+    .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .count { color: var(--accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .track { height: 10px; overflow: hidden; margin: 16px 0 22px; background: #eeebf3; border-radius: 999px; }
+    .fill { width: 0; height: 100%; background: var(--accent); border-radius: inherit; transition: width .18s ease; }
+    ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .mission { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .mission input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent-text); }
+    .mission label { display: block; cursor: pointer; }
+    .mission strong { display: block; margin-bottom: 3px; }
+    .mission span { color: var(--muted); }
+    :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+    .note { margin-top: 20px; padding: 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: #f0edff; color: var(--muted); }
+    .status { min-height: 1.5em; margin: 12px 0 0; color: var(--success); font-size: .92rem; }
+    .status.error { color: var(--error); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover { border-color: var(--accent-text); }
+    .links { margin-top: 28px; color: var(--muted); font-size: .95rem; }
+    a { color: var(--accent-text); text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Missões de exploração</h1>
+    <p class="intro">Um roteiro opcional para conhecer o projeto sem transformar suas respostas em nota ou competição. Faça as missões na ordem que preferir; não há prazo, prêmio ou avaliação.</p>
+
+    <section class="card" aria-labelledby="progress-title">
+      <div class="panel-head">
+        <h2 id="progress-title">Seu progresso neste navegador</h2>
+        <span class="count" id="count">0 de 6 concluídas</span>
+      </div>
+      <div class="track" id="track" role="progressbar" aria-label="Missões marcadas como concluídas" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+        <div class="fill" id="fill"></div>
+      </div>
+      <ul id="missions">
+        <li class="mission"><input id="m1" type="checkbox" data-mission="ler"><label for="m1"><strong>1. Conheça os limites antes de começar</strong><span>Leia na página principal o que o mapeamento faz e o que ele não faz. Você pode parar sem responder.</span></label></li>
+        <li class="mission"><input id="m2" type="checkbox" data-mission="voltar"><label for="m2"><strong>2. Experimente voltar</strong><span>Na segunda afirmação, use “Voltar” e confira que a resposta anterior continua marcada. A página implementa esse retorno.</span></label></li>
+        <li class="mission"><input id="m3" type="checkbox" data-mission="seis-dimensoes"><label for="m3"><strong>3. Explore as seis dimensões</strong><span>Se quiser, complete as 24 afirmações e leia as seis descrições. Não é necessário concordar com elas.</span></label></li>
+        <li class="mission"><input id="m4" type="checkbox" data-mission="refazer"><label for="m4"><strong>4. Veja como recomeçar</strong><span>Use “Refazer” na página do questionário e confirme que as respostas da sessão são reiniciadas.</span></label></li>
+        <li class="mission"><input id="m5" type="checkbox" data-mission="fontes"><label for="m5"><strong>5. Leia as fontes e as ressalvas</strong><span>Veja as referências descritas no projeto e lembre que elas não validam, por si só, este questionário.</span></label></li>
+        <li class="mission"><input id="m6" type="checkbox" data-mission="revisar"><label for="m6"><strong>6. Decida o que ressoa — ou descarte</strong><span>O resultado é uma proposta de reflexão, não uma afirmação sobre quem você é. Você decide se algo serve.</span></label></li>
+      </ul>
+      <p class="note"><strong>Como o progresso funciona:</strong> você marca as missões manualmente. O painel não lê, valida ou recebe respostas nem resultados do questionário. Salva somente os identificadores das missões marcadas neste navegador, usando armazenamento local; isso não sincroniza entre dispositivos. Se o navegador bloquear esse armazenamento, o painel avisa e o progresso pode não persistir depois de fechar a página.</p>
+      <p class="status" id="status" role="status" aria-live="polite">Progresso local ainda não iniciado.</p>
+      <div class="actions"><button id="reset" type="button">Limpar meu progresso local</button></div>
+    </section>
+
+    <p class="links">Projeto: <a href="https://github.com/Lucasdoreac/Question-rio-de-Perspectiva" target="_blank" rel="noopener">repositório no GitHub</a> · <a href="https://lucasdoreac.github.io/Question-rio-de-Perspectiva/" target="_blank" rel="noopener">questionário publicado</a></p>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const key = 'perspectiva-missoes-local-v1';
+      const boxes = Array.from(document.querySelectorAll('[data-mission]'));
+      const allowed = new Set(boxes.map(box => box.dataset.mission));
+      const fill = document.getElementById('fill');
+      const track = document.getElementById('track');
+      const count = document.getElementById('count');
+      const status = document.getElementById('status');
+      const reset = document.getElementById('reset');
+      let persistent = true;
+
+      function announce(message, error = false) {
+        status.textContent = message;
+        status.classList.toggle('error', error);
+      }
+      function render(message) {
+        const done = boxes.filter(box => box.checked).length;
+        count.textContent = `${done} de ${boxes.length} concluídas`;
+        track.setAttribute('aria-valuenow', String(done));
+        fill.style.width = `${boxes.length ? done / boxes.length * 100 : 0}%`;
+        if (message) announce(message, !persistent);
+      }
+      function save() {
+        const done = boxes.filter(box => box.checked).map(box => box.dataset.mission);
+        try {
+          if (!persistent) throw new Error('armazenamento indisponível');
+          localStorage.setItem(key, JSON.stringify(done));
+          render('Progresso salvo somente neste navegador.');
+        } catch (_) {
+          persistent = false;
+          render('Armazenamento local indisponível: o progresso fica apenas enquanto esta página estiver aberta.');
+        }
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(saved)) {
+          const completed = new Set(saved.filter(id => typeof id === 'string' && allowed.has(id)));
+          boxes.forEach(box => { box.checked = completed.has(box.dataset.mission); });
+        }
+      } catch (_) {
+        persistent = false;
+      }
+      boxes.forEach(box => box.addEventListener('change', save));
+      reset.addEventListener('click', () => {
+        if (!window.confirm('Limpar somente as marcações deste painel neste navegador?')) return;
+        boxes.forEach(box => { box.checked = false; });
+        try { localStorage.removeItem(key); }
+        catch (_) { persistent = false; }
+        render(persistent ? 'Marcações locais removidas.' : 'Marcações limpas nesta tela; o navegador não permite confirmar a remoção persistente.');
+      });
+      render(persistent ? 'Progresso carregado deste navegador (ou ainda vazio).' : 'Armazenamento local indisponível: o progresso pode não persistir ao fechar a página.');
+    })();
+  </script>
+</body>
+</html>
