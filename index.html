@@ -128,6 +128,23 @@ footer{margin-top:56px;padding:32px 0 60px;border-top:1px solid var(--line);colo
   <meta property="og:image:alt" content="Cartão: Mapeamento de Perspectiva">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lucasdoreac.github.io/Question-rio-de-Perspectiva/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+/* Tipografia do acervo (lucasdoreac.github.io): Atkinson Hyperlegible no texto, Bricolage Grotesque nos títulos,
+   tamanhos fluidos com clamp (máximo até 2,5x o mínimo) e imagens em figure com crédito na legenda. */
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,legend{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;text-wrap:balance}
+h1{font-size:clamp(2rem,1.2rem + 3.4vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.025em;font-variation-settings:"opsz" 96}
+h2{font-size:clamp(1.4rem,1.15rem + 1vw,1.95rem);line-height:1.2;font-weight:700}
+h3{font-size:clamp(1.1rem,1rem + .4vw,1.3rem);font-weight:600}
+p,li{text-wrap:pretty}
+figure.foto{margin:34px 0}
+figure.foto img{display:block;width:100%;height:auto;max-height:min(72vh,620px);object-fit:cover;border-radius:var(--radius);background:var(--bg-elev)}
+figure.foto figcaption{font-size:.86rem;line-height:1.5;color:var(--fg-dim);margin-top:10px;padding-left:12px;border-left:2px solid var(--accent)}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -160,7 +177,12 @@ footer{margin-top:56px;padding:32px 0 60px;border-top:1px solid var(--line);colo
       </p>
     </div>
 
-    <h2>Como funciona</h2>
+    
+<figure class="foto">
+  <img src="images/placas.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Cruzamento numa estrada do interior com um poste cheio de placas apontando para direções diferentes: cidades, golfe, centro de visitantes.">
+  <figcaption>Sobrecarga de informação, literalmente: placas demais no mesmo poste. Cada pessoa escolhe para qual olhar primeiro. Imagem: kevin rothwell, <a href="https://commons.wikimedia.org/wiki/File:Information_overload_-_geograph.org.uk_-_2062042.jpg">CC BY-SA 2.0</a>, via Wikimedia Commons.</figcaption>
+</figure>
+<h2>Como funciona</h2>
     <ul>
       <li><strong>24 afirmações</strong>, cerca de 6 minutos.</li>
       <li>Você marca o quanto cada uma descreve você. <strong>Não existe alternativa boa ou ruim.</strong></li>
@@ -226,6 +248,11 @@ footer{margin-top:56px;padding:32px 0 60px;border-top:1px solid var(--line);colo
       <strong>não</strong> foi validado é este questionário — o agrupamento, as frases e os cortes
       são construção deste projeto.
     </p>
+<figure class="foto">
+  <img src="images/pilha-de-jornais.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Pilha alta de jornais antigos dobrados, vistos de lado, com as bordas amareladas.">
+  <figcaption>Pilha de exemplares do jornal Die Burger na biblioteca do Centro de Estudos Africanos de Leiden. O volume de informação já era grande antes da tela. Imagem: African Studies Centre Leiden, <a href="https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_Library_-_South_African_newspaper_stack_of_Die_Burger_-_2012.jpg">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
+</figure>
+
     <ul class="fontes">
       <li>
         <strong>Necessidade de fechamento cognitivo</strong> — Kruglanski &amp; Webster (1996)
